@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 10
+    versioning-strategy: increase
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "deps:"
+      include: "scope"
+    pull-request-branch-name:
+      separator: "/"
+    reviewers:
+      - "pablo-ide"
+    assignees:
+      - "pablo-ide"
+    rebase-strategy: "auto"
+    groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+      testing:
+        patterns:
+          - "@testing-library/*"
+          - "vitest"
+          - "jsdom"
+      dev:
+        patterns:
+          - "vite"
+          - "@vitejs/plugin-react"
+          - "typescript"
+          - "tailwindcss"
+          - "postcss"
+          - "autoprefixer"
+          - "lucide-react"
+          - "clsx"
+          - "date-fns"
+          - "@dnd-kit/*"
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["major"]
